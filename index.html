@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neomedi Analytica | Innovazione Digitale, AI, Digital Health</title>
+  <meta
+    name="description"
+    content="Neomedi Analytica: innovazione digitale, AI, digital health, cybersecurity e trasformazione per organizzazioni pubbliche e private."
+  />
+  <meta name="keywords" content="innovazione digitale, AI, digital health, cybersecurity, silver economy, digital commerce, trasformazione digitale" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #5b6472;
+      --line: #e6ebf2;
+      --primary: #0b2e4f;
+      --primary-2: #124f87;
+      --accent: #2f80ed;
+      --soft: #f5f8fc;
+      --max: 1240px;
+      --radius: 18px;
+      --shadow: 0 20px 60px rgba(15, 34, 58, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max));
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(230, 235, 242, 0.9);
+    }
+
+    .nav {
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .brand:hover {
+      opacity: 0.85;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border: 2px solid #3b3f46;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex: 0 0 auto;
+      color: #2b2f36;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      transition: transform 0.3s ease;
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(8deg);
+    }
+
+    .brand-mark::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-left: 3px solid #3b3f46;
+      border-radius: 999px;
+      opacity: 0.7;
+      transform: rotate(14deg);
+    }
+
+    .brand-text {
+      line-height: 0.95;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #21252b;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+
+    .brand-text span {
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: #283341;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      opacity: 0.88;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(11, 46, 79, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: #092844;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(11, 46, 79, 0.24);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline {
+      border-color: #7aa7d8;
+      color: var(--primary-2);
+      background: #fff;
+    }
+
+    .btn-outline:hover {
+      background: #f6fbff;
+      transform: translateY(-1px);
+      border-color: var(--primary-2);
+    }
+
+    .btn-outline:active {
+      transform: translateY(0);
+    }
+
+    .burger {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid #d8e3f0;
+      background: #f7fbff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--primary-2);
+      font-size: 22px;
+      font-weight: 700;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .burger:hover {
+      background: #ebf4ff;
+      border-color: #bdd4f0;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: #fff;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.3s ease;
+    }
+
+    .mobile-menu.open {
+      display: block;
+      max-height: 400px;
+    }
+
+    .mobile-menu .inner {
+      padding: 16px 0 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .mobile-menu a {
+      color: #283341;
+      font-weight: 500;
+      padding: 8px 0;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--primary);
+      padding-left: 8px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 86px);
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      background: linear-gradient(90deg, rgba(5, 16, 28, 0.82) 0%, rgba(5, 16, 28, 0.68) 36%, rgba(5, 16, 28, 0.24) 100%),
+        url("https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?w=1920&q=85") center center / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 78% 24%, rgba(45, 170, 255, 0.18), transparent 22%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.18) 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 700px) 1fr;
+      align-items: center;
+      gap: 40px;
+      padding: 72px 0 90px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #d2e8ff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: rgba(210, 232, 255, 0.8);
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(46px, 7vw, 84px);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      max-width: 9ch;
+      font-weight: 700;
+      animation: fadeInUp 0.8s ease 0.1s backwards;
+    }
+
+    .hero p {
+      margin: 26px 0 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: clamp(20px, 2vw, 29px);
+      line-height: 1.28;
+      max-width: 760px;
+      font-weight: 400;
+      animation: fadeInUp 0.8s ease 0.2s backwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+      animation: fadeInUp 0.8s ease 0.3s backwards;
+    }
+
+    .hero-note {
+      margin-top: 26px;
+      color: rgba(210, 232, 255, 0.92);
+      font-size: 15px;
+      max-width: 620px;
+      animation: fadeInUp 0.8s ease 0.4s backwards;
+    }
+
+    .hero-card {
+      justify-self: end;
+      align-self: end;
+      width: min(100%, 420px);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 22px;
+      color: #fff;
+      box-shadow: 0 18px 45px rgba(7, 20, 35, 0.24);
+      animation: fadeInRight 0.8s ease 0.5s backwards;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 56px rgba(7, 20, 35, 0.32);
+    }
+
+    .hero-card .label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b9d9ff;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .hero-card h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .quick-stats .box {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .quick-stats .box:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .quick-stats .num {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-bottom: 6px;
+    }
+
+    .quick-stats .txt {
+      font-size: 12px;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Sections */
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-soft {
+      background: var(--soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      color: var(--primary-2);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(32px, 4.2vw, 54px);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: #0f1722;
+      max-width: 12ch;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    /* Domain Cards */
+    .domains {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .domain-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: 0 8px 24px rgba(15, 34, 58, 0.04);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .domain-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px rgba(15, 34, 58, 0.08);
+      border-color: #cfe0f3;
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #0f3355 0%, #133f69 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .domain-card:hover .icon {
+      transform: scale(1.1);
+    }
+
+    .domain-card h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: #102033;
+    }
+
+    .domain-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* Split Panels */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: 0 12px 28px rgba(15, 34, 58, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .panel:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(15, 34, 58, 0.08);
+    }
+
+    .panel h3 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #102033;
+    }
+
+    .panel p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #223040;
+      font-size: 16px;
+      line-height: 1.5;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .check:hover {
+      color: var(--primary);
+      transform: translateX(4px);
+    }
+
+    .check::before {
+      content: "—";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: linear-gradient(180deg, #0b2e4f 0%, #0f3b66 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 42px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-box h3 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 3.6vw, 46px);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+
+    .contact-box > p {
+      margin: 0 0 28px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 700px;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      margin-top: 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-field.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .contact-input {
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .contact-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .contact-input:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .contact-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .form-message {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .form-message.success {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #22c55e;
+      display: block;
+    }
+
+    .form-message.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #ef4444;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      padding: 26px 0 42px;
+      color: #677180;
+      font-size: 14px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    /* WhatsApp Float */
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 60;
+      width: 62px;
+      height: 62px;
+      border-radius: 999px;
+      background: #25d366;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+      font-size: 28px;
+      font-weight: 800;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: pulse 2s infinite;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .hero-inner,
+      .section-head,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        justify-self: start;
+        align-self: start;
+        width: 100%;
+        max-width: 540px;
+      }
+
+      .domains {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links,
+      .nav-cta .btn-primary {
+        display: none;
+      }
+
+      .burger {
+        display: inline-flex;
+      }
+
+      .nav-cta {
+        margin-left: auto;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        padding: 54px 0 64px;
+      }
+
+      .hero h1 {
+        max-width: 8ch;
+      }
+
+      .domains {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-box {
+        padding: 30px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .nav {
+        height: 78px;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        font-size: 21px;
+      }
+
+      .brand-text {
+        font-size: 13px;
+      }
+
+      .btn {
+        padding: 13px 18px;
+        font-size: 14px;
+      }
+
+      .hero {
+        background-position: 62% center;
+      }
+
+      .hero-inner {
+        gap: 26px;
+        padding: 42px 0 54px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .quick-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 68px 0;
+      }
+
+      .domains {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 26px 22px;
+      }
+
+      .contact-box {
+        border-radius: 22px;
+        padding: 26px 22px;
+      }
+
+      .whatsapp-float {
+        width: 58px;
+        height: 58px;
+        font-size: 26px;
+        right: 14px;
+        bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Neomedi Analytica">
+        <div class="brand-mark">N</div>
+        <div class="brand-text">
+          <span>Neomedi</span>
+          <span>Analytica</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigazione principale">
+        <a href="#aree">Aree</a>
+        <a href="#progetti">Progetti</a>
+        <a href="#chi-siamo">Chi siamo</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a class="btn btn-outline" href="#contatti">Contatto</a>
+        <a class="btn btn-primary" href="#progetti">Scopri di più</a>
+        <button class="burger" id="burger" aria-label="Apri menu">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="container inner">
+        <a href="#aree">Aree</a>
+        <a href="#progetti">Progetti</a>
+        <a href="#chi-siamo">Chi siamo</a>
+        <a href="#contatti">Contatti</a>
+        <a class="btn btn-outline" href="#contatti">Contatto</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div>
+          <div class="eyebrow">Neomedi Analytica</div>
+          <h1>Innovazione per il Futuro</h1>
+          <p>
+            Innovazione digitale, AI, digital health e trasformazione strategica
+            per organizzazioni che vogliono evolvere con metodo, visione e impatto.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#progetti">Scopri di più</a>
+            <a class="btn btn-outline" href="#contatti">Parla con noi</a>
+          </div>
+
+          <div class="hero-note">
+            Costruiamo soluzioni, progetti e percorsi di innovazione in ambiti ad alto
+            potenziale: sanità digitale, deep tech, cybersecurity, silver economy e sviluppo digitale.
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="label">Focus strategico</div>
+          <h3>Trasformazione digitale con approccio integrato</h3>
+          <p>
+            Dalla visione al progetto operativo: supportiamo enti, imprese e partner
+            nella costruzione di iniziative ad alto contenuto di innovazione.
+          </p>
+
+          <div class="quick-stats">
+            <div class="box">
+              <div class="num">5</div>
+              <div class="txt">Aree strategiche di intervento</div>
+            </div>
+            <div class="box">
+              <div class="num">AI</div>
+              <div class="txt">Automazione, agenti e dati</div>
+            </div>
+            <div class="box">
+              <div class="num">DH</div>
+              <div class="txt">Digital health e modelli evolutivi</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="aree">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Aree di innovazione</div>
+            <h2 class="section-title">Competenze trasversali per progetti ad alto impatto</h2>
+          </div>
+          <p class="section-desc">
+            Neomedi Analytica integra tecnologia, visione strategica e capacità progettuale
+            per accompagnare la trasformazione digitale in contesti complessi.
+          </p>
+        </div>
+
+        <div class="domains">
+          <article class="domain-card">
+            <div class="icon">＋</div>
+            <h3>Digital Health</h3>
+            <p>Soluzioni, modelli e progettualità per sanità digitale, terapie digitali e servizi evoluti.</p>
+          </article>
+
+          <article class="domain-card">
+            <div class="icon">AI</div>
+            <h3>AI & Deep Tech</h3>
+            <p>Applicazioni di intelligenza artificiale, automazione, agenti e tecnologie emergenti.</p>
+          </article>
+
+          <article class="domain-card">
+            <div class="icon">◔</div>
+            <h3>Silver Economy</h3>
+            <p>Progetti per longevità, active aging, servizi per over 65 e innovazione socio-sanitaria.</p>
+          </article>
+
+          <article class="domain-card">
+            <div class="icon">⌘</div>
+            <h3>Cybersecurity</h3>
+            <p>Percorsi di innovazione e rafforzamento digitale con attenzione a sicurezza, compliance e resilienza.</p>
+          </article>
+
+          <article class="domain-card">
+            <div class="icon">↗</div>
+            <h3>Digital Commerce</h3>
+            <p>Sviluppo di ecosistemi digitali, marketing, piattaforme e modelli di crescita online.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="progetti">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Progetti</div>
+            <h2 class="section-title">Dalla strategia all'esecuzione</h2>
+          </div>
+          <p class="section-desc">
+            Ogni iniziativa viene costruita per generare valore concreto: posizionamento, sostenibilità,
+            impatto territoriale, innovazione di processo e sviluppo di nuove opportunità.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="panel">
+            <h3>Approccio</h3>
+            <p>
+              Uniamo lettura del contesto, architettura progettuale e sviluppo operativo per
+              trasformare idee complesse in soluzioni credibili, presentabili e scalabili.
+            </p>
+            <div class="checklist">
+              <div class="check">Definizione del concept e della proposta di valore</div>
+              <div class="check">Strutturazione tecnica, progettuale e narrativa</div>
+              <div class="check">Allineamento tra innovazione, fattibilità e posizionamento</div>
+              <div class="check">Supporto a partenariati, presentazioni e sviluppo ecosistemico</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Ambiti applicativi</h3>
+            <p>
+              Il modello Neomedi Analytica è adatto a progetti corporate, territoriali, sanitari,
+              associativi e istituzionali, con particolare attenzione ai contesti in trasformazione.
+            </p>
+            <div class="checklist">
+              <div class="check">Sanità digitale e terapie digitali</div>
+              <div class="check">Piattaforme AI e agenti intelligenti</div>
+              <div class="check">Longevità, benessere e silver economy</div>
+              <div class="check">Innovazione digitale per imprese ed enti</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="chi-siamo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Chi siamo</div>
+            <h2 class="section-title">Una piattaforma di innovazione orientata al cambiamento</h2>
+          </div>
+          <p class="section-desc">
+            Neomedi Analytica nasce per connettere visione, competenze e progettazione in un quadro coerente,
+            capace di accompagnare la transizione digitale con metodo e credibilità.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="panel">
+            <h3>Visione</h3>
+            <p>
+              Promuovere modelli di innovazione capaci di generare impatto reale nei territori,
+              nelle organizzazioni e nei servizi, con un approccio rigoroso ma aperto alla sperimentazione.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Posizionamento</h3>
+            <p>
+              Un interlocutore progettuale e strategico per iniziative che richiedono integrazione
+              tra innovazione tecnologica, comunicazione, sviluppo e capacità di esecuzione.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contatti">
+      <div class="container">
+        <div class="contact-box">
+          <h3>Parliamo del tuo progetto</h3>
+          <p>
+            Se vuoi costruire un sito istituzionale più evoluto, una piattaforma digitale, un progetto
+            AI o un'iniziativa di innovazione, possiamo partire da una prima analisi strutturata.
+          </p>
+
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/xanyzdqj" method="POST">
+            <div class="form-grid">
+              <div class="form-field">
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Nome completo"
+                  required
+                  class="contact-input"
+                />
+              </div>
+              <div class="form-field">
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Email"
+                  required
+                  class="contact-input"
+                />
+              </div>
+              <div class="form-field">
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="Telefono (opzionale)"
+                  class="contact-input"
+                />
+              </div>
+              <div class="form-field full-width">
+                <textarea
+                  name="message"
+                  placeholder="Descrivi il tuo progetto..."
+                  required
+                  rows="4"
+                  class="contact-input contact-textarea"
+                ></textarea>
+              </div>
+            </div>
+
+            <input type="hidden" name="_subject" value="Nuovo contatto da Neomedi Analytica" />
+            <input type="hidden" name="_cc" value="neomedianalytica@gmail.com" />
+            <input type="text" name="_gotcha" style="display:none" />
+
+            <div class="contact-actions">
+              <button type="submit" class="btn btn-primary">
+                Invia messaggio
+              </button>
+              <a class="btn btn-outline" href="mailto:neomedianalytica@gmail.com">
+                neomedianalytica@gmail.com
+              </a>
+              <a class="btn btn-outline" href="tel:+393385210360">Chiama ora</a>
+            </div>
+
+            <div class="form-message" id="formMessage"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Neomedi Analytica. Tutti i diritti riservati.
+    </div>
+  </footer>
+
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/393385210360"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp"
+  >
+    W
+  </a>
+
+  <script>
+    // Mobile menu toggle
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    if (burger && mobileMenu) {
+      burger.addEventListener('click', function() {
+        mobileMenu.classList.toggle('open');
+      });
+
+      // Close mobile menu when clicking on links
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+      mobileLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          mobileMenu.classList.remove('open');
+        });
+      });
+
+      // Close mobile menu when clicking on brand
+      const brand = document.querySelector('.brand');
+      if (brand) {
+        brand.addEventListener('click', function() {
+          mobileMenu.classList.remove('open');
+        });
+      }
+    }
+
+    // Update year in footer
+    const yearElement = document.getElementById('year');
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
+
+    // Form submission handling (for Formspree fallback)
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        // Let Formspree handle the submission
+        // Show loading state
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.textContent = 'Invio in corso...';
+          submitBtn.disabled = true;
+        }
+      });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && href.length > 1) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
